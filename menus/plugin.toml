@@ -1,0 +1,56 @@
+# beichen-menus — YAML chest GUI menus with pagination, requirements, and click actions.
+# Config: plugins/menus/config.yml + plugins/menus/menus/*.yml
+
+[[command]]
+name = "menu"
+args = [
+  { name = "name", type = "word" },
+  { name = "player", type = "word" },
+]
+
+[[command]]
+name = "menus"
+sub = [
+  { path = "list" },
+  { path = "reload" },
+  { path = "open", args = [{ name = "menu", type = "word" }, { name = "player", type = "word" }] },
+]
+
+[[command]]
+name = "dm"
+sub = [
+  { path = "list" },
+  { path = "reload" },
+  { path = "open", args = [{ name = "menu", type = "word" }, { name = "player", type = "word" }] },
+]
+
+[[command]]
+name = "deluxemenus"
+sub = [
+  { path = "list" },
+  { path = "reload" },
+  { path = "open", args = [{ name = "menu", type = "word" }, { name = "player", type = "word" }] },
+]
+
+[command-permissions]
+"menu" = "menus.open"
+"menus list" = "menus.list"
+"menus reload" = "menus.reload"
+"menus open" = "menus.open"
+"dm list" = "menus.list"
+"dm reload" = "menus.reload"
+"dm open" = "menus.open"
+"deluxemenus list" = "menus.list"
+"deluxemenus reload" = "menus.reload"
+"deluxemenus open" = "menus.open"
+
+[permissions]
+"menus.open" = "true"
+"menus.open.others" = "op"
+"menus.list" = "op"
+"menus.reload" = "op"
+"menus.admin" = "op"
+
+[limits]
+memory_mib = 32
+call_budget_ms = 25

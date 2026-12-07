@@ -1,0 +1,11 @@
+[package]
+name = "menus-core"
+description = "Pure-Rust YAML chest menu parser, requirement evaluator, pagination resolver, and click action engine for beichen-menus."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_yaml.workspace = true
