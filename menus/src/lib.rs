@@ -442,10 +442,21 @@ impl Guest for MenusPlugin {
         let cmd = label.to_ascii_lowercase();
         let target = sender_target(&sender);
 
-        if cmd == "menu" {
-            let Some(menu_name) = args.first() else {
-                send_mm(&target, &format!("{PREFIX}Usage: <white>/menu <name> [player]</white>"));
-                return true;
+        if matches!(cmd.as_str(), "gui" | "menu") {
+            let menu_name = match args.first() {
+                Some(name) => name.as_str(),
+                None => {
+                    let has_main = STATE.lock().menus.contains_key("main");
+                    if has_main && sender.kind == SenderKind::Player {
+                        "main"
+                    } else {
+                        send_mm(
+                            &target,
+                            &format!("{PREFIX}Usage: <white>/{cmd} <name> [player]</white>"),
+                        );
+                        return true;
+                    }
+                }
             };
             return handle_open_command(&sender, menu_name, args.get(1).map(String::as_str));
         }
@@ -523,7 +534,7 @@ impl Guest for MenusPlugin {
         let cmd = label.to_ascii_lowercase();
         let rt = STATE.lock();
 
-        if cmd == "menu" {
+        if matches!(cmd.as_str(), "gui" | "menu") {
             if args.len() <= 1 {
                 return rt
                     .menus
@@ -578,16 +589,24 @@ fn handle_open_command(
     target_player: Option<&str>,
 ) -> bool {
     let reply = sender_target(sender);
-    let target_uuid = if let Some(other) = target_player {
-        if !sender_has_perm(sender, "menus.open.others") && !sender_has_perm(sender, "menus.admin") {
-            send_mm(&reply, &format!("{PREFIX}<red>No permission to open menus for others.</red>"));
-            return true;
-        }
+    let (target_uuid, check_open_requirements) = if let Some(other) = target_player {
         let Some(info) = server::get_player_info(other) else {
             send_mm(&reply, &format!("{PREFIX}<red>Player not found: {other}</red>"));
             return true;
         };
-        info.uuid
+        let is_self = sender.player.as_deref() == Some(info.uuid.as_str());
+        if is_self {
+            if !sender_has_perm(sender, "menus.open") {
+                send_mm(&reply, &format!("{PREFIX}<red>No permission.</red>"));
+                return true;
+            }
+        } else if !sender_has_perm(sender, "menus.open.others")
+            && !sender_has_perm(sender, "menus.admin")
+        {
+            send_mm(&reply, &format!("{PREFIX}<red>No permission to open menus for others.</red>"));
+            return true;
+        }
+        (info.uuid, is_self)
     } else {
         if !sender_has_perm(sender, "menus.open") {
             send_mm(&reply, &format!("{PREFIX}<red>No permission.</red>"));
@@ -597,10 +616,10 @@ fn handle_open_command(
             send_mm(&reply, &format!("{PREFIX}<red>Specify a target player from console.</red>"));
             return true;
         };
-        uid
+        (uid, true)
     };
 
-    if !open_menu_for(&target_uuid, menu_name, 1, target_player.is_none()) {
+    if !open_menu_for(&target_uuid, menu_name, 1, check_open_requirements) {
         send_mm(
             &reply,
             &format!("{PREFIX}<red>Unknown menu:</red> <white>{menu_name}</white>"),

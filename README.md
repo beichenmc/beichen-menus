@@ -16,10 +16,12 @@ Target runtime: **BeichenMC `v0.2.0-mc26.3`** (`beichenmc:plugin@0.14.0` + `beic
 
 | Command | Permission | Description |
 |---|---|---|
-| `/menu <name> [player]` | `menus.open` / `menus.open.others` | Open a configured menu |
+| `/gui <name> [player]` | `menus.open` / `menus.open.others` | Open a configured menu (defaults to `main` when omitted) |
 | `/dm open <menu> [player]` / `/menus open <menu> [player]` | `menus.open` / `menus.open.others` | Open a menu (alias) |
 | `/dm list` / `/menus list` | `menus.list` | List loaded menus |
 | `/dm reload` / `/menus reload` | `menus.reload` | Reload menu YAML definitions |
+
+*(Tip: to bind `/menu` directly to a YAML menu when `beichen-customcmd` is not installed, add `menu` to a menu's `open_command` list.)*
 
 ## Build & Test
 

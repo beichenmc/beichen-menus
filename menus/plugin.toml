@@ -2,9 +2,9 @@
 # Config: plugins/menus/config.yml + plugins/menus/menus/*.yml
 
 [[command]]
-name = "menu"
+name = "gui"
 args = [
-  { name = "name", type = "word" },
+  { name = "name", type = "word", exec = true },
   { name = "player", type = "word" },
 ]
 
@@ -13,7 +13,7 @@ name = "menus"
 sub = [
   { path = "list" },
   { path = "reload" },
-  { path = "open", args = [{ name = "menu", type = "word" }, { name = "player", type = "word" }] },
+  { path = "open", args = [{ name = "menu", type = "word", exec = true }, { name = "player", type = "word" }] },
 ]
 
 [[command]]
@@ -21,7 +21,7 @@ name = "dm"
 sub = [
   { path = "list" },
   { path = "reload" },
-  { path = "open", args = [{ name = "menu", type = "word" }, { name = "player", type = "word" }] },
+  { path = "open", args = [{ name = "menu", type = "word", exec = true }, { name = "player", type = "word" }] },
 ]
 
 [[command]]
@@ -29,11 +29,11 @@ name = "deluxemenus"
 sub = [
   { path = "list" },
   { path = "reload" },
-  { path = "open", args = [{ name = "menu", type = "word" }, { name = "player", type = "word" }] },
+  { path = "open", args = [{ name = "menu", type = "word", exec = true }, { name = "player", type = "word" }] },
 ]
 
 [command-permissions]
-"menu" = "menus.open"
+"gui" = "menus.open"
 "menus list" = "menus.list"
 "menus reload" = "menus.reload"
 "menus open" = "menus.open"
