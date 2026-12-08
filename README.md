@@ -2,7 +2,7 @@
 
 Independent Rust/WASM YAML chest GUI menu plugin for BeichenMC with DeluxeMenus-compatible YAML schemas, multi-page pagination, view/click requirements, and click actions.
 
-Target runtime: **BeichenMC `v0.2.0-mc26.3`** (`beichenmc:plugin@0.14.0` + `beichenmc:gui-context@0.1.0` / `wasm32-wasip2`).
+Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` + `beichenmc:gui-context@0.1.0` / `wasm32-wasip2`).
 
 ## Features
 
