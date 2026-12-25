@@ -1,47 +1,31 @@
-# beichen-menus
+# Beichen Menus
 
-Independent Rust/WASM YAML chest GUI menu plugin for BeichenMC with DeluxeMenus-compatible YAML schemas, multi-page pagination, view/click requirements, and click actions.
+Native Blood chest-GUI menu plugin for BeichenMC with configurable layouts, slot actions, and command aliases.
 
-Target runtime: **BeichenMC `v0.3.0-mc26.4`** (`beichenmc:plugin@0.14.0` + `beichenmc:gui-context@0.1.0` / `wasm32-wasip2`).
+**v1.0.0-alpha.1 · BeichenMC v1.0.0-alpha.1 · Linux x86_64 · MIT**
 
-## Features
+Creates and serves interactive chest menus with per-slot items and actions, dynamic open aliases, and reload-persistent definitions.
 
-- **Multi-Menu YAML Config**: `plugins/menus/config.yml` plus `plugins/menus/menus/*.yml` (with auto-discovery), configurable rows (`1..=6` or `size: 9..=54`), MiniMessage / legacy `&` titles with `{player}`, `{world}`, `{online}`, `{page}`, `{pages}`, dynamic `open_command` aliases, and optional `fill_item` / `border_item`.
-- **Rich Item Layout**: multi-slot specs (`slot: 4`, `slots: ["0-8", "18,26"]`), custom display names, lore, player heads (`head-{player}` or `skull_owner`), item counts, priority slot resolution, and multi-page pagination (`page: N`, `[next_page]`, `[prev_page]`).
-- **Requirements & Deny Actions**: `open_requirement`, `view_requirement`, `click_requirement`, `left_click_requirement`, `right_click_requirement` supporting `has permission` / `!has permission`, `world` / `!world`, and `gamemode` / `!gamemode`.
-- **Click Actions**: `[player] <cmd>`, `[console] <cmd>`, `[message] <text>`, `[open] <menu> [page]`, `[close]`, `[sound] <sound> [vol] [pitch]`, `[refresh]`, `[next_page]`, `[prev_page]`.
-- **Collision-Free & Idle-Muted**: tracks active menus by `beichenmc:gui-context@0.1.0` opaque instance IDs and dynamically mutes `GuiClick` / `MenuClose` listeners when 0 menus are open.
+Commands: `/dm` (`/menus`, `/gui`) with `open <menu> [player]`, `list`, `create <id> <rows> <title...>`, `setslot <id> <slot> <item> <action...>`, `delete <id>`, `alias <id> <command>`, and `reload`.
 
-## Commands & Permissions
+Native package: `xb_menus` (live-reloadable, `caps: []`).
 
-| Command | Permission | Description |
-|---|---|---|
-| `/gui <name> [player]` | `menus.open` / `menus.open.others` | Open a configured menu (defaults to `main` when omitted) |
-| `/dm open <menu> [player]` / `/menus open <menu> [player]` | `menus.open` / `menus.open.others` | Open a menu (alias) |
-| `/dm list` / `/menus list` | `menus.list` | List loaded menus |
-| `/dm reload` / `/menus reload` | `menus.reload` | Reload menu YAML definitions |
+## Install
 
-*(Tip: to bind `/menu` directly to a YAML menu when `beichen-customcmd` is not installed, add `menu` to a menu's `open_command` list.)*
+Download `xb_menus.so` and `SHA256SUMS` from the [alpha release](https://github.com/beichenmc/beichen-menus/releases/tag/v1.0.0-alpha.1). Run `sha256sum -c SHA256SUMS` in the download directory. With the server stopped, copy the verified libraries into `plugins/` and start BeichenMC with `--plugin-dir ./plugins`. Replace files with the same names rather than loading duplicate copies.
 
-## Build & Test
+Native plugins run in the server process. Only load trusted code. Back up your data and test in a separate server directory before migrating; this alpha does not guarantee feature or data compatibility with [Rust/WASM v0.5](https://github.com/beichenmc/beichen-menus/tree/rust-v0.5).
 
-```bash
-rustup target add wasm32-wasip2
-cargo build --release -p menus --target wasm32-wasip2
+## Build and test
+
+Install [Blood 0.0.23](https://github.com/anomalyco/blood/releases/tag/v0.0.23), Clang 16+ and GNU binutils. From the repository root:
+
+```sh
+./build.sh
 ```
 
-Output component: `target/wasm32-wasip2/release/menus.wasm` (deploy alongside `menus/plugin.toml` as `menus.toml`).
-
-### Host unit tests (`menus-core`)
-
-```bash
-cargo test --target x86_64-pc-windows-gnu -p menus-core
-```
+This checks and tests the workspace, then writes the native libraries and checksums to `dist/`. The [BeichenMC SDK snapshot](https://github.com/beichenmc/beichenmc/tree/e2c9d90a37ef1d018fd225722fb59e318aa90fee/pkg/xb_api) is included in `vendor/` with `xb_math`. No engine checkout or Rust toolchain is required.
 
 ## Interoperability Notice
 
-This is an independent Rust implementation built for BeichenMC. No upstream source code is copied or bundled. Not affiliated with or endorsed by DeluxeMenus or its authors.
-
-## License
-
-MIT License (see `LICENSE`).
+This is an independent Blood implementation for BeichenMC. No third-party plugin source is bundled. Command and protocol names identify compatibility only; no affiliation or endorsement is implied.
